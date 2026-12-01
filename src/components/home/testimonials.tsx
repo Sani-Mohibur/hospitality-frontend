@@ -5,7 +5,7 @@ import { Reveal } from "@/components/home/reveal";
 const QUOTES = [
   {
     quote:
-      "We replaced three systems with Hospitality OS. Our restaurant now posts straight to guest folios, and checkout went from ten minutes to two.",
+      "We replaced three systems with Cloudex OS. Our restaurant now posts straight to guest folios, and checkout went from ten minutes to two.",
     name: "Isabelle Fontaine",
     role: "General Manager",
     venue: "The Aldridge, Mayfair",

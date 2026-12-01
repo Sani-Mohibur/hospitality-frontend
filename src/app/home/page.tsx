@@ -11,7 +11,7 @@ import { Faq } from "@/components/home/faq";
 import { CtaBand } from "@/components/home/cta-band";
 
 export const metadata = {
-  title: "Hospitality OS | Modern Restaurant & Hotel Management",
+  title: "Cloudex OS | Modern Restaurant & Hotel Management",
   description: "The complete platform to manage your hotel, restaurant, or both.",
 };
 

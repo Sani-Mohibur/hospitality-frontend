@@ -45,7 +45,7 @@ export function SiteFooter() {
             </p>
             <ul className="mt-8 space-y-3 text-sm text-ivory/60">
               <li className="flex items-center gap-3">
-                <Mail className="size-4 text-champagne" /> hello@hospitalityos.com
+                <Mail className="size-4 text-champagne" /> hello@cloudex.com
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="size-4 text-champagne" /> +1 (415) 555-0142
@@ -102,7 +102,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-20 flex flex-col items-start justify-between gap-4 border-t border-ivory/10 pt-8 text-xs text-ivory/40 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Hospitality OS Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Cloudex OS Inc. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
             <span>Privacy</span>
             <span>Terms</span>

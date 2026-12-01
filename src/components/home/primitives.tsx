@@ -17,7 +17,7 @@ export function Logo({
   return (
     <Link
       href="/home"
-      aria-label="Hospitality OS — home"
+      aria-label="Cloudex OS — home"
       className={cn("group inline-flex items-center gap-3", className)}
     >
       <span
@@ -34,7 +34,7 @@ export function Logo({
             light ? "text-champagne-light" : "text-champagne-dark",
           )}
         >
-          H
+          C
         </span>
       </span>
       <span className="flex flex-col leading-none">
@@ -44,7 +44,7 @@ export function Logo({
             light ? "text-ivory" : "text-ink",
           )}
         >
-          Hospitality<span className="text-champagne"> OS</span>
+          Cloudex<span className="text-champagne"> OS</span>
         </span>
         <span
           className={cn(

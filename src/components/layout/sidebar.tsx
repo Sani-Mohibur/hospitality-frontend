@@ -43,7 +43,7 @@ export function Sidebar() {
   return (
     <aside className="w-64 bg-[#1e58d4] text-white flex flex-col h-full shadow-lg shrink-0">
       <div className="p-6 border-b border-white/10">
-        <h2 className="text-xl font-bold">Hospitality OS</h2>
+        <h2 className="text-xl font-bold">Cloudex OS</h2>
         <p className="text-xs text-blue-200 mt-1">Super Admin Panel</p>
       </div>
 
@@ -77,7 +77,7 @@ export function Sidebar() {
             </Avatar>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold truncate text-white">{user?.name || "Super Admin"}</p>
-              <p className="text-[11px] text-blue-200 truncate">{user?.email || "admin@hospitality.com"}</p>
+              <p className="text-[11px] text-blue-200 truncate">{user?.email || "admin@cloudex.com"}</p>
             </div>
           </div>
           <button

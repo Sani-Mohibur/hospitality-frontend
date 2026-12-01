@@ -177,7 +177,7 @@ export default function LoginPage() {
     <AuthShell
       image={heroLobby}
       imageAlt="Concierge desk of a boutique hotel lobby"
-      eyebrow="Hospitality OS"
+      eyebrow="Cloudex OS"
       headline={
         <>
           Every arrival, every order — <Accent>one refined</Accent> console.

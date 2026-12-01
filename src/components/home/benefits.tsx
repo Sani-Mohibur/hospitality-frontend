@@ -62,7 +62,7 @@ export function Benefits() {
       <Container>
         <SectionHeading
           align="center"
-          eyebrow="Why Hospitality OS"
+          eyebrow="Why Cloudex OS"
           title={
             <>
               Built for the <Accent>realities</Accent> of hospitality.

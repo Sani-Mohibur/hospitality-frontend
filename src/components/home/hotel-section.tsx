@@ -57,7 +57,7 @@ export function HotelSection() {
                 Every room, every stay, run with <Accent>quiet precision</Accent>.
               </>
             }
-            description="From the first reservation to the final folio, Hospitality OS gives your front office a calm, complete picture of the property — on desktop, tablet or at the concierge desk."
+            description="From the first reservation to the final folio, Cloudex OS gives your front office a calm, complete picture of the property — on desktop, tablet or at the concierge desk."
           />
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href="/home/pricing?package=hotel" className={ctaClass("dark", "lg")}>

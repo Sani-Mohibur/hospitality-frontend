@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hospitality Management System",
+  title: "Cloudex Management System",
   description: "Manage your hospitality business",
 };
 

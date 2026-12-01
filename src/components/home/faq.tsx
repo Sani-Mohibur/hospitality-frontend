@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "What hardware do I need?",
-    a: "Hospitality OS runs in the browser on any modern computer, iPad or Android tablet. For restaurants we support popular receipt printers, cash drawers and card readers — or we can supply a pre-configured kit.",
+    a: "Cloudex OS runs in the browser on any modern computer, iPad or Android tablet. For restaurants we support popular receipt printers, cash drawers and card readers — or we can supply a pre-configured kit.",
   },
   {
     q: "How are payments processed?",
@@ -40,8 +40,8 @@ export function Faq() {
             description={
               <>
                 Something else on your mind? Write to{" "}
-                <a href="mailto:hello@hospitalityos.com" className="text-ink underline decoration-champagne underline-offset-4">
-                  hello@hospitalityos.com
+                <a href="mailto:hello@cloudex.com" className="text-ink underline decoration-champagne underline-offset-4">
+                  hello@cloudex.com
                 </a>
                 .
               </>

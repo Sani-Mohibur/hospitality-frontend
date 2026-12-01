@@ -23,7 +23,7 @@ export function CtaBand() {
                 Elevate every stay and <Accent>every service</Accent>.
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-base text-ivory/60">
-                Join 1,200+ hospitality businesses running on Hospitality OS. Start your {TRIAL_DAYS}-day free
+                Join 1,200+ hospitality businesses running on Cloudex OS. Start your {TRIAL_DAYS}-day free
                 trial today — no credit card required to explore.
               </p>
               <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">

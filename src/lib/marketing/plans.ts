@@ -232,7 +232,7 @@ export function checkoutHref(pkg: PackageId, tier: TierId, cycle: BillingCycle) 
   return `/home/checkout?package=${pkg}&tier=${tier}&cycle=${cycle}`;
 }
 
-export const SALES_EMAIL = "sales@hospitalityos.com";
+export const SALES_EMAIL = "sales@cloudex.com";
 
 /* -------------------------------------------------------------------------- */
 /* Package comparison (compared at Professional tier)                          */

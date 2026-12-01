@@ -377,7 +377,7 @@ function CheckoutContent() {
                   <Check className="size-3.5" /> Subscription Active &amp; Entitled
                 </div>
                 <h2 className="font-display text-3xl sm:text-4xl text-ink mb-3">
-                  Welcome to Hospitality OS
+                  Welcome to Cloudex OS
                 </h2>
                 <p className="text-stone text-sm max-w-md mx-auto mb-8 leading-relaxed">
                   Your mock payment for <strong className="text-ink">{packageInfo.name}</strong> was authorized successfully. Your workspace modules and live dashboard are fully enabled.

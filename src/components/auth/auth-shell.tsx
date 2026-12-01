@@ -112,7 +112,7 @@ export function AuthShell({
         </div>
 
         <footer className="relative px-5 pb-8 text-center text-[0.72rem] tracking-wide text-stone sm:px-10">
-          © {new Date().getFullYear()} Hospitality OS · Hotel · Restaurant · POS
+          © {new Date().getFullYear()} Cloudex OS · Hotel · Restaurant · POS
         </footer>
       </main>
     </div>

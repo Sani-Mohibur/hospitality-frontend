@@ -30,6 +30,15 @@ import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 import { apiClient } from "@/lib/api-client";
 
+interface UserProfileData {
+  name?: string;
+  email?: string;
+  phone?: string;
+  mfa?: {
+    enabled?: boolean;
+  };
+}
+
 interface UserSession {
   _id: string;
   ip?: string;
@@ -52,6 +61,21 @@ interface PlatformSettingsData {
   };
 }
 
+interface FetchedSettingsData {
+  userRes: { data?: UserProfileData } | null;
+  settingsRes: { data?: PlatformSettingsData } | null;
+  sessionsRes: { data?: UserSession[] } | null;
+}
+
+async function fetchAllSettingsData(): Promise<FetchedSettingsData> {
+  const [userRes, settingsRes, sessionsRes] = await Promise.all([
+    apiClient.get<UserProfileData>("/user/me").catch(() => null),
+    apiClient.get<PlatformSettingsData>("/super-admin/settings").catch(() => null),
+    apiClient.get<UserSession[]>("/auth/sessions").catch(() => null),
+  ]);
+  return { userRes, settingsRes, sessionsRes };
+}
+
 export default function SettingsPage() {
   const { user, refreshUser } = useAuth();
   const [loading, setLoading] = useState(true);
@@ -65,7 +89,7 @@ export default function SettingsPage() {
   const [profile, setProfile] = useState({
     firstName: "Admin",
     lastName: "User",
-    email: "admin@hospitality.com",
+    email: "admin@cloudex.com",
     phone: "",
     timezone: "America/New_York",
   });
@@ -95,66 +119,85 @@ export default function SettingsPage() {
   const [system, setSystem] = useState({
     maintenanceMode: false,
     defaultCurrency: "USD",
-    supportEmail: "support@hospitalityos.com",
+    supportEmail: "support@cloudex.com",
     sessionTimeout: "60",
   });
+
+  const applySettingsData = useCallback(({ userRes, settingsRes, sessionsRes }: FetchedSettingsData) => {
+    // 1. User Profile
+    if (userRes?.data) {
+      const u = userRes.data;
+      const parts = (u.name || "").trim().split(" ");
+      const first = parts[0] || "Admin";
+      const last = parts.slice(1).join(" ") || "User";
+      setProfile({
+        firstName: first,
+        lastName: last,
+        email: u.email || "",
+        phone: u.phone || "",
+        timezone: "America/New_York",
+      });
+      setSecurity((s) => ({ ...s, twoFactorEnabled: !!u.mfa?.enabled }));
+    }
+
+    // 2. Platform Settings
+    if (settingsRes?.data) {
+      const s = settingsRes.data;
+      setSystem({
+        maintenanceMode: !!s.maintenanceMode,
+        defaultCurrency: s.defaultCurrency || "USD",
+        supportEmail: s.supportEmail || "support@cloudex.com",
+        sessionTimeout: s.sessionTimeout || "60",
+      });
+      if (s.notifications) {
+        setNotifications({
+          newTenants: !!s.notifications.newTenants,
+          billingAlerts: !!s.notifications.billingAlerts,
+          systemErrors: !!s.notifications.systemErrors,
+          marketingUpdates: !!s.notifications.marketingUpdates,
+          pushEnabled: !!s.notifications.pushEnabled,
+        });
+      }
+    }
+
+    // 3. Active Sessions
+    if (sessionsRes?.data && Array.isArray(sessionsRes.data)) {
+      setSessions(sessionsRes.data);
+    }
+  }, []);
 
   const loadAllSettings = useCallback(async () => {
     setLoading(true);
     try {
-      // 1. Fetch User Profile
-      const userRes = await apiClient.get<any>("/user/me").catch(() => null);
-      if (userRes?.data) {
-        const u = userRes.data;
-        const parts = (u.name || "").trim().split(" ");
-        const first = parts[0] || "Admin";
-        const last = parts.slice(1).join(" ") || "User";
-        setProfile({
-          firstName: first,
-          lastName: last,
-          email: u.email || "",
-          phone: u.phone || "",
-          timezone: "America/New_York",
-        });
-        setSecurity((s) => ({ ...s, twoFactorEnabled: !!u.mfa?.enabled }));
-      }
-
-      // 2. Fetch Platform Settings
-      const settingsRes = await apiClient.get<PlatformSettingsData>("/super-admin/settings").catch(() => null);
-      if (settingsRes?.data) {
-        const s = settingsRes.data;
-        setSystem({
-          maintenanceMode: !!s.maintenanceMode,
-          defaultCurrency: s.defaultCurrency || "USD",
-          supportEmail: s.supportEmail || "support@hospitalityos.com",
-          sessionTimeout: s.sessionTimeout || "60",
-        });
-        if (s.notifications) {
-          setNotifications({
-            newTenants: !!s.notifications.newTenants,
-            billingAlerts: !!s.notifications.billingAlerts,
-            systemErrors: !!s.notifications.systemErrors,
-            marketingUpdates: !!s.notifications.marketingUpdates,
-            pushEnabled: !!s.notifications.pushEnabled,
-          });
-        }
-      }
-
-      // 3. Fetch Active Sessions
-      const sessionsRes = await apiClient.get<UserSession[]>("/auth/sessions").catch(() => null);
-      if (sessionsRes?.data && Array.isArray(sessionsRes.data)) {
-        setSessions(sessionsRes.data);
-      }
+      const data = await fetchAllSettingsData();
+      applySettingsData(data);
     } catch (err: unknown) {
       console.error("Failed to load settings:", err);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applySettingsData]);
 
   useEffect(() => {
-    loadAllSettings();
-  }, [loadAllSettings]);
+    let cancelled = false;
+    fetchAllSettingsData()
+      .then((data) => {
+        if (!cancelled) {
+          applySettingsData(data);
+        }
+      })
+      .catch((err: unknown) => {
+        console.error("Failed to load settings:", err);
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [applySettingsData]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();

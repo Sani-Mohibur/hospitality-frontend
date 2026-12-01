@@ -29,7 +29,7 @@ export function Hero() {
             Where five-star service meets <Accent>flawless</Accent> operations.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-ivory/65 animate-in fade-in slide-in-from-bottom-8 duration-1000 sm:text-lg">
-            Hospitality OS unites your front desk, reservations, point of sale, kitchen display and
+            Cloudex OS unites your front desk, reservations, point of sale, kitchen display and
             guest billing in one refined platform — so your team can focus on the guest, not the
             software.
           </p>
@@ -58,7 +58,7 @@ export function Hero() {
             <div className="relative size-full overflow-hidden rounded-t-full">
               <Image
                 src={heroLobby}
-                alt="Concierge desk of a boutique hotel lobby with a Hospitality OS tablet terminal"
+                alt="Concierge desk of a boutique hotel lobby with a Cloudex OS tablet terminal"
                 fill
                 preload
                 placeholder="blur"

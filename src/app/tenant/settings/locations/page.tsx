@@ -618,7 +618,7 @@ export default function LocationsSettingsPage() {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="branch@hospitality.com"
+                    placeholder="branch@cloudex.com"
                   />
                 </div>
               </div>

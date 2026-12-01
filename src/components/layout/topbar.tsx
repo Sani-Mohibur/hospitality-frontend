@@ -57,7 +57,7 @@ export function Topbar() {
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
                 <p className="text-sm font-medium leading-none text-slate-900">{user?.name || "Super Admin"}</p>
-                <p className="text-xs leading-none text-slate-500">{user?.email || "admin@hospitality.com"}</p>
+                <p className="text-xs leading-none text-slate-500">{user?.email || "admin@cloudex.com"}</p>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />

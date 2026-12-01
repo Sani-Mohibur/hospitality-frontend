@@ -74,7 +74,7 @@ const PRICING_FAQS = [
   },
   {
     q: "Are there any setup fees, contracts, or hardware lock-ins?",
-    a: "None. Hospitality OS runs cleanly in any modern web browser on iPads, tablets, Mac, or PC. You can connect standard receipt printers, card terminals, and cash drawers without proprietary hardware lock-in.",
+    a: "None. Cloudex OS runs cleanly in any modern web browser on iPads, tablets, Mac, or PC. You can connect standard receipt printers, card terminals, and cash drawers without proprietary hardware lock-in.",
   },
   {
     q: "Can I manage multiple properties or restaurant outlets?",
@@ -105,16 +105,24 @@ function PricingContent() {
   const initialPkg: PackageId = isPackageId(pkgParam) ? pkgParam : "suite";
 
   const [cycle, setCycle] = useState<BillingCycle>("annual");
-  const [selectedPkg, setSelectedPkg] = useState<PackageId>(initialPkg);
+  const [pkgSelection, setPkgSelection] = useState<{
+    param: string | null;
+    value: PackageId;
+  }>({ param: pkgParam, value: initialPkg });
   const [backendModules, setBackendModules] = useState<BackendModule[]>([]);
   const [isLoadingModules, setIsLoadingModules] = useState(true);
 
-  // Sync state if URL search param changes
-  useEffect(() => {
-    if (isPackageId(pkgParam)) {
-      setSelectedPkg(pkgParam);
-    }
-  }, [pkgParam]);
+  // Derive selected package so URL query param changes take effect without setState-in-effect
+  const selectedPkg: PackageId =
+    pkgSelection.param === pkgParam
+      ? pkgSelection.value
+      : isPackageId(pkgParam)
+        ? pkgParam
+        : pkgSelection.value;
+
+  const setSelectedPkg = (value: PackageId) => {
+    setPkgSelection({ param: pkgParam, value });
+  };
 
   useEffect(() => {
     async function fetchCatalog() {
@@ -411,7 +419,7 @@ function PricingContent() {
                       {/* What's Included */}
                       <div>
                         <p className="text-xs font-bold uppercase tracking-wider text-ink mb-4">
-                          What's included in {tier.name}
+                          What&apos;s included in {tier.name}
                         </p>
                         <ul className="space-y-3.5">
                           {tier.features.map((feature, idx) => (
@@ -692,13 +700,13 @@ function PricingContent() {
               title={<>Frequently <Accent>asked</Accent></>}
               description={
                 <>
-                  Have a specific question about your venue's hardware or operational migration?{" "}
+                  Have a specific question about your venue&apos;s hardware or operational migration?{" "}
                   Write to{" "}
                   <a
-                    href="mailto:hello@hospitalityos.com"
+                    href="mailto:hello@cloudex.com"
                     className="text-ink font-medium underline decoration-champagne underline-offset-4 hover:text-champagne-dark"
                   >
-                    hello@hospitalityos.com
+                    hello@cloudex.com
                   </a>
                   .
                 </>
@@ -766,7 +774,7 @@ function PricingContent() {
                 </h2>
                 <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-ivory/65 leading-relaxed">
                   Join over 1,200 luxury boutique hotels, dining rooms, and resorts running on
-                  Hospitality OS. Start your {TRIAL_DAYS}-day trial in minutes.
+                  Cloudex OS. Start your {TRIAL_DAYS}-day trial in minutes.
                 </p>
                 <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
                   <Link
