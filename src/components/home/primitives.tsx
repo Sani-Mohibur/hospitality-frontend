@@ -22,7 +22,7 @@ export function Logo({
     >
       <span
         className={cn(
-          "relative grid size-9 place-items-center rounded-full border transition-colors duration-500",
+          "relative grid size-9 shrink-0 place-items-center rounded-full border transition-colors duration-500",
           light
             ? "border-champagne-light/50 group-hover:border-champagne-light"
             : "border-champagne/50 group-hover:border-champagne",
@@ -46,13 +46,24 @@ export function Logo({
         >
           Cloudex<span className="text-champagne"> OS</span>
         </span>
-        <span
-          className={cn(
-            "mt-1 text-[0.55rem] font-semibold tracking-[0.32em] uppercase",
-            light ? "text-ivory/50" : "text-stone",
-          )}
-        >
-          Hotel · Restaurant · POS
+        <span className="relative mt-1 block text-[0.55rem] font-semibold uppercase">
+          <span
+            className={cn(
+              "block whitespace-nowrap tracking-[0.28em] transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:opacity-0 group-focus-visible:-translate-y-1 group-focus-visible:opacity-0 motion-reduce:transition-none motion-reduce:transform-none",
+              light ? "text-ivory/50" : "text-stone",
+            )}
+          >
+            Multi-Vertical Platform
+          </span>
+          <span
+            aria-hidden="true"
+            className={cn(
+              "pointer-events-none absolute top-0 left-0 whitespace-nowrap tracking-[0.18em] translate-y-1 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none motion-reduce:transform-none",
+              light ? "text-champagne-light/90" : "text-champagne-dark",
+            )}
+          >
+            HOSPITALITY · RESTAURANT · RETAIL
+          </span>
         </span>
       </span>
     </Link>
