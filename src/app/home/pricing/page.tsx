@@ -168,7 +168,7 @@ function PricingContent() {
               <Eyebrow tone="light" className="justify-center">
                 Transparent, Scalable Investment
               </Eyebrow>
-              <h1 className="mt-5 font-display text-4xl leading-[1.08] font-normal tracking-tight text-balance sm:text-5xl lg:text-6xl text-ivory">
+              <h1 className="mt-5 font-display text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-5xl lg:text-6xl text-ivory">
                 Predictable pricing for properties of <Accent>every scale</Accent>.
               </h1>
               <p className="mt-6 text-base sm:text-lg leading-relaxed text-pretty text-ivory/70">

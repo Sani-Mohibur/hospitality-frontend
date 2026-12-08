@@ -30,7 +30,7 @@ export function Logo({
       >
         <span
           className={cn(
-            "font-display text-[1.35rem] leading-none italic",
+            "font-display text-[1.35rem] font-semibold leading-none italic",
             light ? "text-champagne-light" : "text-champagne-dark",
           )}
         >
@@ -40,7 +40,7 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[1.35rem] font-medium tracking-tight",
+            "font-display text-[1.35rem] font-semibold tracking-tight",
             light ? "text-ivory" : "text-ink",
           )}
         >
@@ -154,7 +154,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <Tag
         className={cn(
-          "mt-5 font-display text-4xl leading-[1.05] font-normal tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]",
+          "mt-5 font-display text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-balance sm:text-5xl lg:text-[3.5rem]",
           light ? "text-ivory" : "text-ink",
         )}
       >
