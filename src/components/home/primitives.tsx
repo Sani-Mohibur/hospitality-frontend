@@ -154,7 +154,7 @@ export function SectionHeading({
       {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
       <Tag
         className={cn(
-          "mt-5 font-display text-4xl leading-[1.05] font-normal tracking-tight text-balance sm:text-5xl lg:text-[3.5rem]",
+          "mt-5 font-display text-4xl leading-[1.06] font-medium tracking-[-0.025em] text-balance sm:text-5xl lg:text-[3.5rem]",
           light ? "text-ivory" : "text-ink",
         )}
       >

@@ -25,7 +25,7 @@ export function Hero() {
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <Eyebrow tone="light">Hotel &amp; Restaurant POS · Management Platform</Eyebrow>
           </div>
-          <h1 className="mt-7 font-display text-[2.9rem] leading-[1.02] font-normal tracking-tight text-balance animate-in fade-in slide-in-from-bottom-6 duration-1000 sm:text-6xl xl:text-[5.1rem]">
+          <h1 className="mt-7 font-display text-[2.9rem] leading-[1.04] font-medium tracking-[-0.03em] text-balance animate-in fade-in slide-in-from-bottom-6 duration-1000 sm:text-6xl xl:text-[5.1rem]">
             Where five-star service meets <Accent>flawless</Accent> operations.
           </h1>
           <p className="mt-7 max-w-xl text-base leading-relaxed text-ivory/65 animate-in fade-in slide-in-from-bottom-8 duration-1000 sm:text-lg">
